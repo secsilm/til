@@ -1,8 +1,6 @@
 # Mac 检查 DNS 设置并重置
 
-连接公司网络时，需要先连接公司的 VPN，连接时会更改 mac 的 dns 地址，比如改成了 192.0.2.54。关闭 vpn 时，理论上来说应该恢复 dns。但是有时候可能没能成功恢复，导致 vpn 退出了，dns 却还是原来的，从而上不了网了。此时我们需要手动恢复。
-
-本文中的 DNS 服务器 IP 地址已脱敏，仅为文档示例，不能直接用于实际 DNS 配置。
+连接公司网络时，需要先连接公司的 vpn，连接时会更改 mac 的 dns 地址，比如改成了 192.0.2.54。关闭 vpn 时，理论上来说应该恢复 dns。但是有时候可能没能成功恢复，导致 vpn 退出了，dns 却还是原来的，从而上不了网了。此时我们需要手动恢复。
 
 使用以下命令检查 dns 设置：
 
@@ -74,15 +72,13 @@ resolver #1
   reach    : 0x00000000 (Not Reachable)
 ```
 
-## 重置 DNS 设置
-
-将 Wi-Fi 的手动 DNS 服务器设为空，让网络自动提供 DNS：
+使用以下命令重置 WiFi dns，让网络自动提供 dns：
 
 ```bash
 $ networksetup -setdnsservers Wi-Fi Empty
 ```
 
-命令成功时通常没有输出。再检查 DNS 设置：
+命令成功时没有输出。再检查 DNS 设置：
 
 ```bash
 $ scutil --dns
@@ -95,7 +91,5 @@ resolver #1
   reach    : 0x00020002 (Reachable,Directly Reachable Address)
   ...
 ```
-
-输出为截取示例，地址已脱敏；实际 DNS 取决于当前网络。
 
 *这篇 TIL 在 Skydive 的协助下完成。*
