@@ -4,7 +4,7 @@
 
 格式：标题 - 最后更新日期。如果该文章后期有更新，则第二个为创建日期。
 
-目前有 33 篇 TIL，涵盖 12 个 topic。
+目前有 34 篇 TIL，涵盖 12 个 topic。
 
 ## docker
 - [在没有 compose 文件的情况下 down 容器](docker/docker-down-containers-without-compose.md) - 2026-04-02，2025-09-09
@@ -36,6 +36,7 @@
 ## nicegui
 - [NiceGUI 报错 Invalid websocket upgrade](nicegui/invalid-websocket-upgrade.md) - 2025-12-10
 ## python
+- [fastapi run 与 uvicorn 的区别](python/fastapi-run-vs-uvicorn.md) - 2026-12-23
 - [为不同项目的 Notebook 自动设置工作目录](python/jupyter-notebook-custom-kernel-working-directory.md) - 2026-10-22，2026-10-15
 - [pandas 3 的新变化](python/pandas-3.md) - 2026-02-12
 - [使用 `itertools.pairwise` 进行相邻元素对儿遍历](python/itertools-pairwise.md) - 2025-12-23
