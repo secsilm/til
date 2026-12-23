@@ -21,7 +21,7 @@ predictor = Predictor()  # 这里会加载分词器
 fastapi run app.py --port 8000 --workers 2
 ```
 
-然后我让 codex 帮我估计一下内存占用，然后在 compose 文件里指定下内存限制。结果 codex 告诉我要 实测内存占用 1.32 GB， 峰值 1.4，我感觉好像有点高，让它继续排查是哪里占用较大。结果说是分词器重复加载了 3 次，每个分词器大概小 400 MB。
+然后我让 codex 帮我估计一下内存占用，然后在 compose 文件里指定下内存限制。结果 codex 告诉我实测内存占用 1.32 GB， 峰值 1.4，我感觉好像有点高，让它继续排查是哪里占用较大。结果说是分词器重复加载了 3 次，每个分词器大概小 400 MB。
 
 那就奇怪了，worker 数量是 2，怎么就加载了 3 次？
 
@@ -33,13 +33,13 @@ fastapi run app.py --port 8000 --workers 2
 
 ### 使用 `uvicorn` 启动
 
-虽然 fastapi 底层用的也是 uvicorn，但是 fastapi 为了自动发现 app 就会先 import 各个 python 文件，导致不必要的加载。我们可以直接使用 uvicorn 指定 app（就像 flask）:
+虽然 fastapi 底层用的也是 uvicorn，但是如上所述多 import 了一次。我们可以直接使用 uvicorn 指定 fastapi 实例（就像 flask）:
 
 ```bash
 uvicorn app:app --host 0.0.0.0 --port 8000 --workers 2
 ```
 
-这种情况下，主进程负责绑定端口、启动和管理 worker 等，不需要 import `app`。测试结果显示，主进程的内存占用从 455 MiB 降到了 20 MiB，整个容器从 1.31 GiB 降到了 904 MiB。
+这种情况下，主进程负责绑定端口、启动和管理 worker 等，不需要 import `app`。测试结果显示，主进程的内存占用从 455 MB 降到了 20 MB，整个容器从 1.31 GB 降到了 904 MB。
 
 ### 使用 `lifespan`
 
